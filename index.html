@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuwar Nanda | Mechanical Engineering Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --dark-bg: #0d0d0d;
+            --accent-blue: #4fc3f7;
+            --dark-gray: #1a1a1a;
+            --light-gray: #e0e0e0;
+            --text-light: #b0b0b0;
+            --text-dark: #ffffff;
+            --card-bg: #161616;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(79, 195, 247, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent-blue);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* HERO SECTION */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(0deg, transparent 24%, rgba(79, 195, 247, 0.05) 25%, rgba(79, 195, 247, 0.05) 26%, transparent 27%, transparent 74%, rgba(79, 195, 247, 0.05) 75%, rgba(79, 195, 247, 0.05) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(79, 195, 247, 0.05) 25%, rgba(79, 195, 247, 0.05) 26%, transparent 27%, transparent 74%, rgba(79, 195, 247, 0.05) 75%, rgba(79, 195, 247, 0.05) 76%, transparent 77%, transparent);
+            background-size: 50px 50px;
+            z-index: 0;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            height: 2em;
+        }
+
+        .typed-text {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: var(--dark-bg);
+        }
+
+        .btn-primary:hover {
+            background: #81d4fa;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(79, 195, 247, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(79, 195, 247, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* SECTIONS */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-blue);
+        }
+
+        /* ABOUT SECTION */
+        #about {
+            background: var(--dark-bg);
+        }
+
+        .about-content {
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .about-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(79, 195, 247, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(79, 195, 247, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-blue);
+            background: rgba(79, 195, 247, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* SKILLS SECTION */
+        #skills {
+            background: var(--dark-gray);
+        }
+
+        .skill-category {
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .skill-category-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-blue);
+            display: inline-block;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.6rem 1.2rem;
+            background: var(--accent-blue);
+            color: var(--dark-bg);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(79, 195, 247, 0.3);
+        }
+
+        /* PROJECTS SECTION */
+        #projects {
+            background: var(--dark-bg);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(79, 195, 247, 0.1);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 20px 40px rgba(79, 195, 247, 0.2);
+        }
+
+        .project-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .project-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-date {
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tag {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.7rem;
+            background: rgba(79, 195, 247, 0.1);
+            border: 1px solid rgba(79, 195, 247, 0.3);
+            border-radius: 3px;
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+
+        .project-description {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .project-metrics {
+            border-top: 1px solid rgba(79, 195, 247, 0.1);
+            padding-top: 1.5rem;
+        }
+
+        .project-metrics li {
+            list-style: none;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .project-metrics li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        /* EXPERIENCE SECTION */
+        #experience {
+            background: var(--dark-gray);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent-blue);
+        }
+
+        .timeline-item {
+            margin-left: 100px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 12px;
+            top: 0;
+            width: 36px;
+            height: 36px;
+            background: var(--dark-bg);
+            border: 3px solid var(--accent-blue);
+            border-radius: 50%;
+            margin-top: 0;
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-blue);
+        }
+
+        .timeline-role {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-duration {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-description {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* CERTIFICATIONS SECTION */
+        #certifications {
+            background: var(--dark-bg);
+        }
+
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(79, 195, 247, 0.1);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease;
+        }
+
+        .cert-card:hover {
+            border-color: var(--accent-blue);
+            background: rgba(79, 195, 247, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .cert-icon {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .cert-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* CONTACT SECTION */
+        #contact {
+            background: var(--dark-gray);
+            text-align: center;
+        }
+
+        .contact-intro {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .contact-btn {
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-btn-primary {
+            background: var(--accent-blue);
+            color: var(--dark-bg);
+        }
+
+        .contact-btn-primary:hover {
+            background: #81d4fa;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(79, 195, 247, 0.3);
+        }
+
+        .contact-btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .contact-btn-secondary:hover {
+            background: rgba(79, 195, 247, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* CONTACT FORM */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(79, 195, 247, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(79, 195, 247, 0.05);
+            border: 1px solid rgba(79, 195, 247, 0.2);
+            border-radius: 5px;
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background: rgba(79, 195, 247, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--accent-blue);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-submit:hover {
+            background: #81d4fa;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(79, 195, 247, 0.3);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0a0a0a;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(79, 195, 247, 0.1);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #81d4fa;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fade-in-on-scroll {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-container {
+                padding: 0;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 60px);
+                background: rgba(13, 13, 13, 0.98);
+                flex-direction: column;
+                gap: 0;
+                padding: 2rem;
+                display: none;
+                list-style: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 1rem 0;
+                font-size: 1.1rem;
+                border-bottom: 1px solid rgba(79, 195, 247, 0.1);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-name {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            section {
+                padding: 4rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .contact-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .timeline::before {
+                left: 18px;
+            }
+
+            .timeline-dot {
+                left: 0;
+                width: 36px;
+                height: 36px;
+            }
+
+            .timeline-item {
+                margin-left: 70px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-logo {
+                font-size: 1.2rem;
+            }
+
+            .hero-name {
+                font-size: 1.5rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-tags {
+                gap: 0.75rem;
+            }
+
+            .skill-tag {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .project-card {
+                padding: 1.5rem;
+            }
+
+            .certifications-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">KN</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="hero-name">Kuwar Nanda</h1>
+            <div class="hero-subtitle">
+                <span>Mechanical Engineering Student</span>
+                <div class="typed-text" id="typed"></div>
+            </div>
+            <p class="tagline">Design · Simulation · Fabrication</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">View My Work</button>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title">About</h2>
+        <div class="about-content">
+            <p class="about-text">
+                I'm a second-year Mechanical Engineering student at Western University with hands-on experience in SolidWorks CAD, FEA simulation, UAV fabrication, and prototype testing. I'm drawn to projects that solve real problems — from water access in remote communities to designing systems that push physical limits. Currently seeking engineering internship opportunities for 2025–2026.
+            </p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">FEA Simulations Run</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-hammer"></i></div>
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Build-and-Test Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-number">1st</div>
+                    <div class="stat-label">Place — EWB Case Competition</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="stat-number">CSWA</div>
+                    <div class="stat-label">SolidWorks Certified</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        
+        <div class="skill-category">
+            <div class="skill-category-title">CAD & Simulation</div>
+            <div class="skill-tags">
+                <span class="skill-tag">SolidWorks (CSWA)</span>
+                <span class="skill-tag">Onshape</span>
+                <span class="skill-tag">AutoCAD</span>
+                <span class="skill-tag">FEA</span>
+            </div>
+        </div>
+
+        <div class="skill-category">
+            <div class="skill-category-title">Manufacturing & Prototyping</div>
+            <div class="skill-tags">
+                <span class="skill-tag">3D Printing</span>
+                <span class="skill-tag">Composite Fabrication</span>
+                <span class="skill-tag">Design for Assembly</span>
+                <span class="skill-tag">Hand Tools</span>
+            </div>
+        </div>
+
+        <div class="skill-category">
+            <div class="skill-category-title">Programming & Controls</div>
+            <div class="skill-tags">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">MATLAB</span>
+                <span class="skill-tag">Microcontrollers</span>
+                <span class="skill-tag">Wiring Schematics</span>
+            </div>
+        </div>
+
+        <div class="skill-category">
+            <div class="skill-category-title">Engineering Tools</div>
+            <div class="skill-tags">
+                <span class="skill-tag">Excel</span>
+                <span class="skill-tag">Word</span>
+                <span class="skill-tag">PowerPoint</span>
+                <span class="skill-tag">Technical Documentation</span>
+                <span class="skill-tag">BOM Development</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <h3 class="project-title">Human Joint Motion Actuator</h3>
+                    <div class="project-date">Oct 2025 – Dec 2025</div>
+                    <div class="project-tags">
+                        <span class="project-tag">SolidWorks</span>
+                        <span class="project-tag">FEA</span>
+                        <span class="project-tag">Composite Design</span>
+                    </div>
+                </div>
+                <p class="project-description">
+                    Designed a high-force hybrid actuator system to simulate controlled human joint motion, targeting a 15–40 N·m torque range. Focused on pressure force modeling, stress optimization, and composite housing redesign.
+                </p>
+                <div class="project-metrics">
+                    <ul>
+                        <li>35% increase in predicted load capacity through stress optimization</li>
+                        <li>42% reduction in structural mass via composite housing redesign</li>
+                        <li>±3% displacement accuracy validated under simulated loading</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <h3 class="project-title">Lake Simcoe Water Filtration System</h3>
+                    <div class="project-date">Jan 2025 – Apr 2025</div>
+                    <div class="project-tags">
+                        <span class="project-tag">Prototyping</span>
+                        <span class="project-tag">Testing</span>
+                        <span class="project-tag">Systems Design</span>
+                    </div>
+                </div>
+                <p class="project-description">
+                    Designed and physically built a three-stage water filtration system to provide potable water to communities in Georgina Island, Lake Simcoe. Conducted turbidity, backwashing, and functional pressure tests.
+                </p>
+                <div class="project-metrics">
+                    <ul>
+                        <li>88% turbidity reduction (50 NTU → 6 NTU)</li>
+                        <li>5-minute assembly time validated in user testing</li>
+                        <li>Under $150 CAD vs. $200+ commercial alternatives</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <h3 class="project-title">Wellness Therapy Lamp</h3>
+                    <div class="project-date">Sep 2024 – Dec 2024</div>
+                    <div class="project-tags">
+                        <span class="project-tag">Arduino</span>
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">3D Printing</span>
+                    </div>
+                </div>
+                <p class="project-description">
+                    Developed a programmable light therapy lamp for seasonal affective disorder (SAD), featuring 30/45/60-minute therapy modes with a potentiometer-controlled dimmer. Built and tested a custom 3D printed diffuser.
+                </p>
+                <div class="project-metrics">
+                    <ul>
+                        <li>~2% lux deviation across lamp surface — near-perfect light uniformity</li>
+                        <li>Python app integrated with microcontroller for remote control</li>
+                        <li>Diffuser printed in transparent PETG with optimal diffusion</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <h3 class="project-title">Western Aero Design — UAV Team</h3>
+                    <div class="project-date">Sep 2024 – Present</div>
+                    <div class="project-tags">
+                        <span class="project-tag">SolidWorks</span>
+                        <span class="project-tag">FEA</span>
+                        <span class="project-tag">UAV Fabrication</span>
+                    </div>
+                </div>
+                <p class="project-description">
+                    Active team member designing and optimizing aircraft components for the 2025 SAE Aero Design West competition. Responsible for iterative CAD refinements, structural FEA simulation runs, and prototype fabrication.
+                </p>
+                <div class="project-metrics">
+                    <ul>
+                        <li>12% improvement in lift-to-drag ratio through iterative CAD refinement</li>
+                        <li>25+ FEA simulations validating structural integrity</li>
+                        <li>8% mass reduction while maintaining structural requirements</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <h3 class="project-title">EWB Case Competition — 1st Place</h3>
+                    <div class="project-date">Jan 2026</div>
+                    <div class="project-tags">
+                        <span class="project-tag">DFMEA</span>
+                        <span class="project-tag">Risk Analysis</span>
+                        <span class="project-tag">AI-Augmented Engineering</span>
+                    </div>
+                </div>
+                <p class="project-description">
+                    Partnered with Trojan Technologies to conduct a Design Failure Modes and Effects Analysis (DFMEA) on a portable UV water disinfection system. Developed a 5-prompt AI validation methodology.
+                </p>
+                <div class="project-metrics">
+                    <ul>
+                        <li>Expanded failure mode identification from 11 to 21 entries</li>
+                        <li>5-prompt AI methodology developed to validate AI-generated outputs</li>
+                        <li>Placed 1st among competing teams</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-role">Mechanical Engineering Team Member</div>
+                    <div class="timeline-duration">Western Aero Design • Sep 2024 – Present</div>
+                    <div class="timeline-description">
+                        CAD design in SolidWorks, FEA simulation, UAV prototype fabrication (foam-core + 3D printing), preparing for SAE Aero Design West competition.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-role">1st Place — EWB Case Competition</div>
+                    <div class="timeline-duration">EWBW × Trojan Technologies • Jan 2026</div>
+                    <div class="timeline-description">
+                        DFMEA on UV water disinfection system, AI-augmented failure analysis, 5-prompt validation methodology for expanding and verifying failure modes.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-role">Sales Associate</div>
+                    <div class="timeline-duration">Walmart Canada • Aug 2023 – Present</div>
+                    <div class="timeline-description">
+                        Reliability in fast-paced environment, inventory management, customer service while balancing full academic workload.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section id="certifications">
+        <h2 class="section-title">Certifications</h2>
+        <div class="certifications-grid">
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+                <div class="cert-name">SolidWorks CAD Design Associate (CSWA)</div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+                <div class="cert-name">Onshape — Introduction to Part Design</div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+                <div class="cert-name">Onshape — Introduction to Assembly Design</div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="cert-name">WHMIS Training (2024–2027)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="contact-intro">Open to internship opportunities — let's collaborate on solving real engineering challenges.</p>
+        <div class="contact-buttons">
+            <a href="mailto:Kuwar.nanda24@gmail.com" class="contact-btn contact-btn-primary">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+            <a href="https://www.linkedin.com/in/kuwar-nanda-5b6233331/" target="_blank" class="contact-btn contact-btn-secondary">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="tel:+15196152598" class="contact-btn contact-btn-secondary">
+                <i class="fas fa-phone"></i> Call
+            </a>
+        </div>
+        <div class="contact-form">
+            <h3 style="color: var(--text-dark); margin-bottom: 1.5rem;">Send a Message</h3>
+            <form onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="form-submit">Send Message</button>
+            </form>
+            <p style="color: var(--text-light); font-size: 0.85rem; margin-top: 1rem;">
+                💡 This form is a UI prototype. To enable email functionality, integrate with Formspree or a backend service.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Kuwar Nanda · Mechanical Engineering @ Western University</p>
+        <div class="footer-links">
+            <a href="mailto:Kuwar.nanda24@gmail.com">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+            <a href="https://www.linkedin.com/in/kuwar-nanda-5b6233331/" target="_blank">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // TYPED TEXT ANIMATION
+        const phrases = [
+            'Design & Simulation',
+            'Fabrication & Testing',
+            'Systems Thinker'
+        ];
+        
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedElement = document.getElementById('typed');
+        
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                charIndex--;
+            } else {
+                charIndex++;
+            }
+            
+            typedElement.textContent = currentPhrase.substring(0, charIndex);
+            
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                setTimeout(() => { isDeleting = true; }, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                isDeleting = false;
+            }
+            
+            const speed = isDeleting ? 50 : 100;
+            setTimeout(type, speed);
+        }
+        
+        type();
+
+        // HAMBURGER MENU
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // CLOSE MENU ON LINK CLICK
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // INTERSECTION OBSERVER FOR FADE-IN ANIMATIONS
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-on-scroll');
+                }
+            });
+        }, observerOptions);
+
+        // OBSERVE PROJECT CARDS, SKILL CATEGORIES, TIMELINE ITEMS, CERT CARDS
+        document.querySelectorAll('.project-card, .skill-category, .timeline-item, .cert-card, .stat-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // FORM SUBMISSION
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // For now, just show a success message
+            alert(`Thanks, ${name}! Your message has been received.\n\nI'll get back to you at ${email} soon.`);
+            
+            // Reset form
+            event.target.reset();
+            
+            // Optional: Integrate with Formspree by uncommenting below and adding your Formspree endpoint
+            // const formData = new FormData(event.target);
+            // fetch('https://formspree.io/f/YOUR_FORM_ID', {
+            //     method: 'POST',
+            //     body: formData,
+            //     headers: { 'Accept': 'application/json' }
+            // }).then(response => {
+            //     if (response.ok) {
+            //         alert('Message sent successfully!');
+            //         event.target.reset();
+            //     }
+            // });
+        }
+
+        // SMOOTH SCROLL BEHAVIOR FOR ALL ANCHOR LINKS
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

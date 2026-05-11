@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Spline lazy-load spinner */
+  .loader {
+    @apply block w-6 h-6 rounded-full border-2 border-[rgba(79,195,247,0.25)] border-t-accent-blue animate-spin;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .section-title {
+    @apply font-space-grotesk text-[2.5rem] font-bold text-text-dark mb-12 relative inline-block;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: #4fc3f7;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(
+        0deg,
+        transparent 24%,
+        rgba(79, 195, 247, 0.05) 25%,
+        rgba(79, 195, 247, 0.05) 26%,
+        transparent 27%,
+        transparent 74%,
+        rgba(79, 195, 247, 0.05) 75%,
+        rgba(79, 195, 247, 0.05) 76%,
+        transparent 77%,
+        transparent
+      ),
+      linear-gradient(
+        90deg,
+        transparent 24%,
+        rgba(79, 195, 247, 0.05) 25%,
+        rgba(79, 195, 247, 0.05) 26%,
+        transparent 27%,
+        transparent 74%,
+        rgba(79, 195, 247, 0.05) 75%,
+        rgba(79, 195, 247, 0.05) 76%,
+        transparent 77%,
+        transparent
+      );
+    background-size: 50px 50px;
+  }
+
+  .metric-item {
+    @apply text-text-light text-[0.9rem] pl-6 relative mb-3;
+  }
+
+  .metric-item::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #4fc3f7;
+    font-weight: bold;
+  }
+
+  .form-input {
+    @apply w-full px-3 py-3 bg-[rgba(79,195,247,0.05)] border border-[rgba(79,195,247,0.2)] rounded-[5px] text-text-light text-[0.95rem] transition-all duration-300 focus:outline-none focus:border-accent-blue focus:bg-[rgba(79,195,247,0.1)];
+  }
+}
